@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>DISC Test - Hasil</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --main:#e8588d; --main-deep:#f29cb8; --muted:#666;
+    --D:#f48fb1; --I:#ffd966; --S:#9fd8b9; --C:#9ec5f4; --tD:#d6497a; --tI:#c99700; --tS:#3f9d6b; --tC:#4a86d6;
+    --shadow:0 8px 30px rgba(232,88,141,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:linear-gradient(135deg,#fffdf2 0%,#fff0f6 100%);color:#222;min-height:100vh}
+  .container{width:90%;max-width:900px;margin:0 auto}
+  .site-header{background:#ffffffee;backdrop-filter:blur(12px);position:fixed;width:100%;top:0;z-index:1000;border-bottom:1px solid rgba(232,88,141,.1);box-shadow:0 2px 20px rgba(0,0,0,.03)}
+  .site-header .container{display:flex;justify-content:space-between;align-items:center;padding:16px 20px}
+  .brand{font-weight:700;font-size:24px;color:var(--main);display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
+  .dots{display:flex;gap:4px}
+  .dots i{width:12px;height:12px;border-radius:50%;display:block;animation:pulse 1.8s ease-in-out infinite}
+  .dots i:nth-child(1){background:var(--D)}.dots i:nth-child(2){background:var(--I);animation-delay:.15s}
+  .dots i:nth-child(3){background:var(--S);animation-delay:.3s}.dots i:nth-child(4){background:var(--C);animation-delay:.45s}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+  .nav{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+  .nav a{text-decoration:none;font-weight:600;color:#444;cursor:pointer;padding:8px 12px;position:relative}.nav a:hover{color:var(--main)}
+  .nav a.active{color:var(--main)}
+  .nav a.active::after{content:"";position:absolute;left:12px;right:12px;height:3px;background:linear-gradient(90deg,var(--main),var(--main-deep));bottom:0;border-radius:3px}
+  main{padding-top:110px;padding-bottom:60px}
+  .card{background:#fff;box-shadow:var(--shadow);border-radius:24px;padding:36px 32px;position:relative;overflow:hidden;margin-bottom:24px;animation:fade .4s ease}
+  .card::before{content:"";position:absolute;top:0;left:0;width:100%;height:6px;background:linear-gradient(90deg,var(--D),var(--I),var(--S),var(--C))}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  h1,h2,h3{margin:0 0 10px}
+  .title{font-size:36px;font-weight:700;color:var(--main)}
+  .muted{color:var(--muted)}
+  .center{text-align:center}
+  .badge{display:inline-block;padding:4px 14px;border-radius:99px;color:#444;font-size:14px;font-weight:600;margin:3px}
+  .b-D{background:var(--D)}.b-I{background:var(--I)}.b-S{background:var(--S)}.b-C{background:var(--C)}
+  .t-D{color:#d6497a}.t-I{color:#c99700}.t-S{color:#3f9d6b}.t-C{color:#4a86d6}
+  .f-D{background:var(--D)}.f-I{background:var(--I)}.f-S{background:var(--S)}.f-C{background:var(--C)}
+  .btn{background:linear-gradient(135deg,var(--main),var(--main-deep));color:#fff;padding:14px 34px;font-weight:700;border:0;border-radius:50px;cursor:pointer;font-size:15px;box-shadow:0 6px 20px rgba(232,88,141,.25);transition:.25s;font-family:inherit}
+  .btn:hover{transform:translateY(-2px)}
+  .dominant{background:linear-gradient(135deg,#fff8dc,#ffeef4);padding:26px 24px;border-radius:20px;border-left:6px solid var(--main-deep);margin-top:20px}
+  footer{text-align:center;color:#999;font-size:14px;padding:10px 0 30px}
+  .warn{background:#fff3bf;border:1px solid #fcd34d;color:#92400e;border-radius:14px;padding:12px 16px;margin-bottom:14px;font-size:14px}
+  .dname{font-size:28px;font-weight:700;margin:8px 0 8px}
+  .box{margin-top:14px;padding:14px 16px;background:#fff;border-radius:14px}
+  .bar{margin:16px 0}
+  .bar .top{display:flex;justify-content:space-between;font-size:15px;font-weight:600;margin-bottom:6px}
+  .track{height:12px;background:#ffeccf;border-radius:99px;overflow:hidden}.track div{height:100%;border-radius:99px}
+  .desc{font-size:14px;color:#666;margin:6px 0 0}
+  summary{cursor:pointer;font-weight:700}
+  .tw{overflow-x:auto;margin-top:14px}table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{border-bottom:1px solid #eee;padding:8px 10px;text-align:left;white-space:nowrap}th{background:#fff8dc}
+  .alasan p{margin:0 0 10px;line-height:1.75;color:#555;font-size:15px}
+  .alasan ul{margin:6px 0 0;padding-left:20px}.alasan li{line-height:1.7;color:#555;margin-bottom:6px}
+  .pf{border-left:6px solid var(--c,var(--main))}
+  .pf h3.pf-title{font-size:24px;margin-bottom:4px}
+  .pf-sec{margin-top:20px;padding:16px 18px;background:#fffafc;border-radius:16px;border:1px solid #f6e3ea}
+  .pf-sec h4{margin:0 0 10px;font-size:16px;font-weight:700;color:#333;display:flex;align-items:center;gap:8px}
+  .pf-sec h4 span{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c,var(--main))}
+  .pf-sec ul{margin:0;padding-left:20px}.pf-sec li{color:#555;line-height:1.7;margin-bottom:6px;font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:7px 16px;border-radius:99px;font-size:14px;font-weight:600;color:#444;background:var(--c,var(--main-deep))}
+  @media(max-width:720px){.card{padding:28px 20px}.title{font-size:30px}main{padding-top:100px}.nav a{font-size:13px;padding:6px 6px}.brand{font-size:18px}}
+
+  .rumus{text-align:center;font-family:'Cambria Math','Times New Roman',serif;font-size:19px;margin:12px 0;line-height:2}
+  .rumus-w{overflow-x:auto;padding:2px 0}
+  .rumus-w .rumus{min-width:max-content;padding:0 6px}
+  .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 6px;line-height:1.35;font-size:17px}
+  .frac>span:first-child{border-bottom:1.5px solid #333;padding:0 6px 2px}.frac>span:last-child{padding:2px 6px 0}
+  .rumus sub{font-size:.7em}
+  /* ===== ORNAMEN BERGERAK + TOMBOL MUSIK ===== */
+  #orn{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+  html.orn-off #orn{display:none}
+  .orn{position:absolute;bottom:-70px;opacity:0;animation:naik linear infinite;will-change:transform,opacity}
+  .orn svg{display:block;width:100%;height:100%;fill:currentColor;animation:goyang 3.2s ease-in-out infinite alternate}
+  .orn.ring svg{fill:none;stroke:currentColor;stroke-width:2.4}
+  @keyframes naik{0%{transform:translate3d(0,0,0) rotate(0deg);opacity:0}10%{opacity:var(--op)}90%{opacity:var(--op)}100%{transform:translate3d(var(--dx),-120vh,0) rotate(var(--rot));opacity:0}}
+  @keyframes goyang{from{transform:translateX(-14px) scale(.92)}to{transform:translateX(14px) scale(1.08)}}
+  .burst{position:fixed;width:16px;height:16px;z-index:1050;pointer-events:none;animation:meletus .9s ease-out forwards}
+  .burst svg{display:block;width:100%;height:100%;fill:currentColor}
+  @keyframes meletus{from{transform:translate(-50%,-50%) scale(.4);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2) rotate(var(--rot));opacity:0}}
+  #infoMusik{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#1b2229;color:#fff;padding:12px 20px;border-radius:14px;font-size:14px;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:.3s;z-index:1300}
+  #infoMusik.show{opacity:1;transform:translate(-50%,0)}
+  #fab{position:fixed;right:16px;bottom:16px;z-index:1100;display:flex;flex-direction:column;gap:10px}
+  .fab-btn{width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;font-size:20px;line-height:1;color:#fff;background:linear-gradient(135deg,var(--main),var(--main-deep));box-shadow:0 6px 20px rgba(232,88,141,.35);transition:.25s}
+  .fab-btn:hover{transform:scale(1.1)}
+  .fab-btn.off{background:#fff;color:#999;border:2px solid #eee;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+  .fab-btn.attn{animation:denyut 1.4s ease-in-out infinite}
+  @keyframes denyut{0%,100%{box-shadow:0 0 0 0 rgba(232,88,141,.5)}50%{box-shadow:0 0 0 12px rgba(232,88,141,0)}}
+  @media(prefers-reduced-motion:reduce){#orn{display:none}}
+
+  /* ===== KARTU SIMPAN HASIL ===== */
+  .simpan{border-radius:20px;padding:32px}
+  .simpan::before{display:none}
+  .simpan h3{font-size:26px;font-weight:700;color:#1b2229;margin:0 0 14px}
+  .simpan p{color:#333;line-height:1.7;font-size:16px;margin:0 0 20px}
+  .sb-row{display:flex;gap:12px;flex-wrap:wrap}
+  .sb{padding:14px 28px;border-radius:12px;font-weight:700;font-size:16px;cursor:pointer;font-family:inherit;transition:.2s}
+  .sb:hover{transform:translateY(-2px)}
+  .sb:active{transform:scale(.97)}
+  .sb-out{background:#fff;border:1px solid #cfd4da;color:#1b2229}
+  .sb-dark{background:#1b2229;border:1px solid #1b2229;color:#fff}
+  .simpan a.kel{display:inline-block;margin-top:22px;color:#1d3fd1;text-decoration:underline;font-size:16px}
+  .simpan p.catatan,.modal-box p.catatan{margin:16px 0 0;font-size:13px;color:#8a5a00;background:#fff8e1;border-radius:10px;padding:10px 14px;line-height:1.6}
+  .modal{position:fixed;inset:0;background:rgba(27,34,41,.55);z-index:1200;display:flex;align-items:center;justify-content:center;padding:16px}
+  .modal[hidden]{display:none}
+  .modal-box{background:#fff;border-radius:20px;padding:28px;max-width:460px;width:100%;max-height:92vh;overflow:auto;position:relative;text-align:center}
+  .modal-box h3{font-size:22px;color:#1b2229;margin:0 0 8px}
+  .modal-box p{color:#555;font-size:14px;line-height:1.6;margin:0 0 14px}
+  .modal-x{position:absolute;top:12px;right:14px;border:0;background:none;font-size:20px;cursor:pointer;color:#888}
+  #qr{display:flex;justify-content:center;margin:6px 0 14px;min-height:60px}
+  #qr img,#qr canvas{border:1px solid #eee;border-radius:12px;padding:8px;background:#fff}
+  #undangan{width:100%;border:1px solid #cfd4da;border-radius:12px;padding:12px;font-family:inherit;font-size:14px;line-height:1.6;color:#333;resize:none;margin-bottom:14px}
+  .modal-box .sb-row{justify-content:center}
+  .modal-box .sb{padding:11px 18px;font-size:14px}
+  .modal-box{padding:22px 24px 0}
+  .modal-box h3{margin:0 0 6px}
+  .modal-box p{margin:0 0 10px}
+  #qr{margin:2px 0 10px}
+  #qr img,#qr canvas{width:150px;height:150px}
+  #undangan{height:96px;margin-bottom:8px}
+  .modal-box p.catatan{margin:0 0 8px}
+  .modal-box .sb-row{position:sticky;bottom:0;background:#fff;padding:10px 0 20px;z-index:1}
+  #toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#1b2229;color:#fff;padding:12px 22px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:1300}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container">
+  <a class="brand" href="1_beranda.html"><span class="dots"><i></i><i></i><i></i><i></i></span>DISC Test</a>
+  <nav class="nav" id="topnav"><a href="1_beranda.html">Beranda</a></nav>
+</div></header>
+
+<main class="container"><div id="app"></div></main>
+<footer>© 2026 Reza Pratiwi &amp; Dita Narulita — DISC Test, Sistem Pakar Kepribadian DISC (Forward Chaining &amp; Certainty Factor)</footer>
+
+<script>
+/* ===== DATA : [ciri, aturan, tipe, CF pakar] ===== */
+const Q = [
+ ["G01","R01","D",0.8],
+ ["G02","R02","D",0.9],
+ ["G03","R03","D",0.9],
+ ["G04","R04","D",0.7],
+ ["G05","R05","D",0.8],
+ ["G06","R06","I",0.8],
+ ["G07","R07","I",0.8],
+ ["G08","R08","I",0.9],
+ ["G09","R09","I",0.7],
+ ["G10","R10","I",0.6],
+ ["G11","R11","S",0.8],
+ ["G12","R12","S",0.8],
+ ["G13","R13","S",0.7],
+ ["G14","R14","S",0.8],
+ ["G15","R15","S",0.7],
+ ["G16","R16","C",0.9],
+ ["G17","R17","C",0.8],
+ ["G18","R18","C",0.9],
+ ["G19","R19","C",0.7],
+ ["G20","R20","C",0.8]
+];
+const SCALE = {"Tidak Sesuai":0.0,"Tidak Tahu":0.2,"Sedikit Sesuai":0.4,"Cukup Sesuai":0.6,"Sesuai":0.8,"Sangat Sesuai":1.0};
+const BATAS = {sangat:0.70, sama:0.70, tidaktahu:0.40};
+const KEY_JAWABAN = 'disc_answers', KEY_HALAMAN = 'disc_page';
+
+// Validasi pola jawaban (real-time)
+function validasiPola(list){
+  const w=[], n=list.length; if(n<5) return w;
+  const cnt = v => list.filter(x=>x===v).length;
+  if(cnt("Sangat Sesuai")/n > BATAS.sangat) w.push("Terlalu banyak memilih 'Sangat Sesuai'. Pertimbangkan kembali jawaban Anda.");
+  const maks = Math.max(...Object.keys(SCALE).map(cnt));
+  if(maks/n > BATAS.sama) w.push("Terlalu banyak jawaban yang sama. Jawablah sesuai kondisi Anda yang sebenarnya.");
+  if(cnt("Tidak Tahu")/n > BATAS.tidaktahu) w.push("Terlalu banyak jawaban 'Tidak Tahu'. Hasil dapat kurang reliabel.");
+  return w;
+}
+const NAMES = {D:"Dominance (D)",I:"Influence (I)",S:"Steadiness (S)",C:"Compliance (C)"};
+const DESC = {
+ D:"Kamu cenderung tegas, berorientasi pada hasil, berani mengambil keputusan, dan suka memimpin serta menghadapi tantangan.",
+ I:"Kamu cenderung antusias, mudah bergaul, ekspresif, optimis, dan pandai memengaruhi serta meyakinkan orang lain.",
+ S:"Kamu cenderung sabar, tenang, setia, empatik, dan mengutamakan keharmonisan serta lingkungan yang stabil.",
+ C:"Kamu cenderung teliti, analitis, patuh pada aturan dan standar, serta berhati-hati dan menuntut kualitas tinggi."};
+
+const LABEL = ["berorientasi pada hasil dan target","berani mengambil keputusan cepat","suka memimpin dan mengambil kendali","menyukai tantangan dan persaingan","berbicara langsung dan tegas",
+ "mudah bergaul","antusias, ekspresif, dan optimis","pandai berbicara dan meyakinkan orang","senang menjadi pusat perhatian","mudah mencairkan suasana",
+ "sabar dan tenang di bawah tekanan","pendengar yang baik dan empatik","setia dan loyal","nyaman dengan rutinitas yang stabil","menghindari konflik demi keharmonisan",
+ "teliti pada hal-hal kecil","patuh pada aturan dan prosedur","menganalisis data sebelum memutuskan","perfeksionis dan menuntut kualitas","berhati-hati dan membuat perencanaan matang"];
+const PROFIL = {
+ D:{ciri:["Tegas, to the point, dan tidak suka bertele-tele.","Fokus pada hasil, target, dan kecepatan.","Percaya diri dan nyaman memegang kendali.","Menikmati tantangan, persaingan, dan situasi bertekanan."],
+    kekuatan:["Kepemimpinan: berani memimpin dan mengarahkan orang lain.","Pengambilan keputusan cepat, bahkan dalam kondisi sulit.","Gigih dan pantang menyerah dalam mengejar tujuan.","Mampu menggerakkan tim agar bergerak maju."],
+    area:["Cenderung kurang sabar terhadap proses yang lambat.","Bisa terlihat terlalu keras atau mendominasi.","Kurang memberi ruang untuk mendengarkan pendapat orang lain.","Berisiko mengabaikan detail demi mengejar kecepatan."],
+    saran:["Latih mendengarkan sampai selesai sebelum merespons.","Libatkan tim dalam pengambilan keputusan penting.","Perhatikan nada dan dampak ucapanmu terhadap orang lain.","Sisihkan waktu untuk memeriksa detail sebelum bertindak."],
+    karir:["Manajer atau pemimpin tim","Entrepreneur / pemilik usaha","Direktur operasional atau proyek","Konsultan strategi","Sales manager","Politisi atau pemimpin organisasi"]},
+ I:{ciri:["Ramah, mudah bergaul, dan cepat akrab dengan orang baru.","Antusias, ekspresif, dan optimis.","Pandai berbicara dan meyakinkan orang lain.","Suka suasana yang seru dan menyenangkan."],
+    kekuatan:["Komunikasi dan persuasi yang kuat.","Mampu memotivasi dan menularkan semangat ke orang sekitar.","Pandai membangun relasi dan jaringan.","Kreatif dalam menghadirkan ide dan mencairkan suasana."],
+    area:["Kurang fokus pada detail dan penyelesaian tugas.","Mudah teralihkan dan kurang disiplin mengatur waktu.","Cenderung banyak berbicara dibanding mendengarkan.","Terlalu bergantung pada pengakuan atau suasana hati."],
+    saran:["Gunakan to-do list dan pengingat untuk menjaga fokus.","Pecah tugas besar menjadi langkah kecil dengan tenggat jelas.","Seimbangkan berbicara dan mendengarkan.","Minta rekan yang teliti untuk membantu mengecek detail."],
+    karir:["Marketing dan public relations","Sales dan business development","Pembicara, MC, atau trainer","Content creator / presenter","Event organizer","Human resources (rekrutmen dan hubungan karyawan)"]},
+ S:{ciri:["Sabar, tenang, dan stabil secara emosi.","Pendengar yang baik dan penuh empati.","Setia dan dapat diandalkan.","Nyaman dengan rutinitas dan menjaga keharmonisan."],
+    kekuatan:["Pemain tim yang loyal dan suportif.","Konsisten dan bisa dipercaya dalam jangka panjang.","Mampu menjadi penengah dan penenang saat situasi tegang.","Tekun menyelesaikan pekerjaan secara bertahap."],
+    area:["Sulit beradaptasi dengan perubahan mendadak.","Menghindari konflik sehingga pendapat sering terpendam.","Sulit berkata \"tidak\" dan mudah merasa tidak enak.","Kurang inisiatif dalam mengambil keputusan besar."],
+    saran:["Latih menyampaikan pendapat secara jujur dan sopan.","Mulai dari perubahan kecil agar terbiasa beradaptasi.","Belajar menetapkan batasan dan menolak dengan baik.","Hadapi konflik sehat sebagai bagian dari kemajuan."],
+    karir:["Konselor atau psikolog","Guru, dosen, atau pendidik","Perawat dan tenaga kesehatan","Customer service / customer success","Human resources","Pekerja sosial dan administrasi"]},
+ C:{ciri:["Teliti, rapi, dan memperhatikan hal-hal kecil.","Analitis dan memutuskan berdasarkan data serta fakta.","Taat aturan, prosedur, dan standar.","Berhati-hati serta menuntut kualitas tinggi."],
+    kekuatan:["Akurasi dan kualitas kerja yang tinggi.","Kemampuan analisis dan berpikir logis yang kuat.","Perencanaan matang sehingga minim kesalahan.","Sistematis dan konsisten menjaga standar."],
+    area:["Perfeksionis sehingga pekerjaan sulit selesai.","Lambat mengambil keputusan karena terlalu banyak pertimbangan.","Kurang fleksibel terhadap perubahan dan cara kerja baru.","Cenderung tertutup dan kurang ekspresif saat berkomunikasi."],
+    saran:["Tetapkan batas waktu keputusan, \"cukup baik\" kadang sudah cukup.","Latih fleksibilitas dengan mencoba pendekatan baru.","Bagikan pemikiran dan temuanmu lebih terbuka ke tim.","Bedakan mana detail yang krusial dan mana yang bisa dilepas."],
+    karir:["Analis data atau peneliti","Akuntan dan auditor","Programmer / software engineer","Quality control dan quality assurance","Aktuaris atau statistisi","Insinyur, apoteker, atau profesi teknis lain"]}
+};
+const AMBANG_PENDUKUNG = 0.60;
+const KEYS = Object.keys(SCALE);
+function dariTautan(){            // buka laporan dari tautan: 3_hasil.html#j=20 digit
+  const m = location.hash.match(/j=([0-5]{20})/); if(!m) return null;
+  const o = {}; m[1].split('').forEach((c,i)=>o[i]=KEYS[+c]); return o;
+}
+const answers = dariTautan() || JSON.parse(sessionStorage.getItem(KEY_JAWABAN) || '{}');
+const app = document.getElementById('app');
+
+/* ===== LOGIKA ===== */
+const r10 = x => Math.round(x*1e10)/1e10;
+function interpretasi(cf){
+  if(cf>=0.80) return "Sangat kuat"; if(cf>=0.60) return "Kuat";
+  if(cf>=0.40) return "Sedang";      if(cf>=0.20) return "Lemah";
+  return "Sangat lemah";
+}
+// Persentase tiap tipe = K_i / ΣK x 100%
+const fmtK = x => String(parseFloat(Number(x).toFixed(9)));
+function persen(cf){
+  const ks=['D','I','S','C'], tot=ks.reduce((a,k)=>a+cf[k],0), p={};
+  ks.forEach(k=>{ p[k]= tot>0 ? cf[k]/tot*100 : 0; });
+  return {tot,p};
+}
+
+// Forward chaining + Certainty Factor
+function hitung(){
+  const cf = {D:0,I:0,S:0,C:0}, detail=[];
+  Q.forEach((q,i)=>{
+    const jw = answers[i] ?? "Tidak Tahu", cu = SCALE[jw], cp = q[3];
+    if(cu<=0){ detail.push([q[1],q[0],q[2],jw,cu,cp,null]); return; } // aturan tidak terpenuhi
+    const che = r10(cp*cu);                        // CF(H,E) = CF pakar x CF user
+    cf[q[2]] = r10(cf[q[2]] + che*(1-cf[q[2]]));   // CF kombinasi
+    detail.push([q[1],q[0],q[2],jw,cu,cp,che]);
+  });
+  return {cf,detail};
+}
+
+function alasanHtml(cf,detail,urut,dominan,pend){
+  const pct=k=>persen(cf).p[k].toFixed(2);
+  const kontribusi=k=>detail.map((d,i)=>({i,d})).filter(x=>x.d[2]===k && x.d[6]!==null).sort((a,b)=>b.d[6]-a.d[6]).slice(0,3);
+  let html='';
+  dominan.forEach(k=>{
+    const lain=urut.filter(x=>x[0]!==k).map(x=>`${x[0]} ${pct(x[0])}%`).join(', ');
+    const top=kontribusi(k);
+    html+=`<p>Sistem menetapkan <b class="t-${k}">${NAMES[k]}</b> sebagai tipe ${dominan.length>1?'dominanmu (nilainya sama dengan tipe lain)':'dominanmu'} karena nilai Certainty Factor-nya <b>${fmtK(cf[k])}</b> (${interpretasi(cf[k]).toLowerCase()}), atau <b>${pct(k)}%</b> dari total seluruh tipe, ${dominan.length>1?'sama tinggi dengan tipe dominan lainnya':'paling tinggi dibanding tipe lain'} (${lain}).</p>`;
+    if(top.length) html+=`<p>Nilai ini terutama dibentuk oleh jawabanmu pada ciri-ciri berikut:</p><ul>`+top.map(t=>`<li>${LABEL[t.i]} <span class="muted">(jawabanmu: ${t.d[3]})</span></li>`).join('')+`</ul>`;
+  });
+  if(pend) html+=`<p style="margin-top:12px">Kamu juga memiliki kecenderungan <b class="t-${pend}">${NAMES[pend]}</b> sebagai tipe pendukung (${pct(pend)}%) karena nilai Certainty Factor-nya ${fmtK(cf[pend])} melewati ambang ${AMBANG_PENDUKUNG.toFixed(2)}, jadi sebagian ciri tipe ini juga tampak pada dirimu.</p>`;
+  return html;
+}
+function profilHtml(k){
+  const P=PROFIL[k], li=a=>a.map(x=>`<li>${x}</li>`).join('');
+  return `<div class="card pf" style="--c:var(--${k})">
+    <h3 class="pf-title t-${k}">Profil ${NAMES[k]}</h3>
+    <p class="muted" style="margin:0">${DESC[k]}</p>
+    <div class="pf-sec"><h4><span></span>Ciri Khas Kamu</h4><ul>${li(P.ciri)}</ul></div>
+    <div class="pf-sec"><h4><span></span>Kekuatan Terbesarmu</h4><ul>${li(P.kekuatan)}</ul></div>
+    <div class="pf-sec"><h4><span></span>Area untuk Berkembang</h4><ul>${li(P.area)}</ul></div>
+    <div class="pf-sec"><h4><span></span>Saran Pengembangan Diri</h4><ul>${li(P.saran)}</ul></div>
+    <div class="pf-sec"><h4><span></span>Saran Karir yang Cocok</h4><div class="chips">${P.karir.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>
+  </div>`;
+}
+function tesLagi(){
+  sessionStorage.removeItem(KEY_JAWABAN); sessionStorage.removeItem(KEY_HALAMAN); sessionStorage.removeItem('disc_order');
+  location.href='2_pertanyaan.html';
+}
+
+function result(){
+  // belum lengkap -> halaman tidak valid
+  if(Object.keys(answers).length<Q.length){ location.replace('4_tidak_valid.html'); return; }
+  const {cf,detail}=hitung();
+  // semua CF = 0 -> halaman tidak valid
+  if(Object.values(cf).every(v=>v===0)){ location.replace('4_tidak_valid.html'); return; }
+
+  const urut=Object.entries(cf).sort((a,b)=>b[1]-a[1]);
+  const maks=urut[0][1];
+  const dominan=urut.filter(x=>x[1]===maks).map(x=>x[0]);
+  let pend=null;
+  if(dominan.length===1 && urut[1][1]>=AMBANG_PENDUKUNG) pend=urut[1][0];
+  const profil=(pend||dominan.length>1)?"Gabungan":"Tunggal";
+  const warn=validasiPola(Object.values(answers));
+  const pct=k=>persen(cf).p[k].toFixed(2);
+
+  app.innerHTML=`
+  <div class="card">
+    <h2 class="title" style="font-size:32px">Hasil Tes Kamu</h2>
+    <p class="muted">Berikut tipe kepribadian DISC yang paling menggambarkan dirimu.</p>
+    ${warn.map(x=>`<div class="warn">⚠ ${x}</div>`).join('')}
+    <div class="dominant">
+      <h3 style="font-size:18px;color:#555">${dominan.length>1?'Tipe Kepribadian Dominan Kamu (Seimbang)':'Tipe Kepribadian Dominan'}</h3>
+      ${dominan.map(k=>`<p class="dname t-${k}">${NAMES[k]}</p><p class="muted" style="margin:0 0 8px">${DESC[k]}</p>`).join('')}
+      <div class="box"><b>Profil kepribadian:</b> ${profil}
+        ${pend?` &nbsp;·&nbsp; tipe pendukung <span class="badge b-${pend}">${NAMES[pend]}</span> (${pct(pend)}%)`:''}</div>
+    </div>
+  </div>
+  <div class="card alasan">
+    <h3 style="font-size:22px">Kenapa Kamu Mendapat Hasil Ini?</h3>
+    ${alasanHtml(cf,detail,urut,dominan,pend)}
+  </div>
+  <div class="card">
+    <h3 style="font-size:22px">Persentase Tiap Tipe</h3>
+    ${['D','I','S','C'].map(k=>`<div class="bar">
+      <div class="top"><span class="t-${k}">${NAMES[k]}</span><span>${pct(k)}% · CF ${fmtK(cf[k])} · ${interpretasi(cf[k])}</span></div>
+      <div class="track"><div class="f-${k}" style="width:${pct(k)}%"></div></div>
+      <p class="desc">${DESC[k]}</p></div>`).join('')}
+  </div>
+  <div class="card">
+    <h3 style="font-size:22px">Perhitungan Persentase</h3>
+    <p class="muted">Persentase tiap tipe diperoleh dengan membagi nilai Certainty Factor akhir tipe tersebut (K<sub>i</sub>) dengan jumlah seluruh nilai K (ΣK):</p>
+    <div class="rumus-w"><p class="rumus">Persentase K<sub>i</sub> = <span class="frac"><span>K<sub>i</sub></span><span>ΣK</span></span> × 100%</p></div>
+    <p class="muted" style="margin-bottom:0">ΣK = K<sub>D</sub> + K<sub>I</sub> + K<sub>S</sub> + K<sub>C</sub> = ${['D','I','S','C'].map(k=>fmtK(cf[k])).join(' + ')} = <b>${fmtK(persen(cf).tot)}</b></p>
+    <p class="muted" style="margin:14px 0 0">Didapatkan bahwa:</p>
+    ${['D','I','S','C'].map(k=>`<div class="rumus-w"><p class="rumus t-${k}">K<sub>${k}</sub> = <span class="frac"><span>${fmtK(cf[k])}</span><span>${fmtK(persen(cf).tot)}</span></span> × 100% = <b>${pct(k)} %</b></p></div>`).join('')}
+  </div>
+  ${dominan.map(profilHtml).join('')}
+  ${pend?`<div class="card pf" style="--c:var(--${pend})"><h3 class="pf-title t-${pend}">Catatan Tipe Pendukung: ${NAMES[pend]}</h3>
+    <p class="muted" style="margin:0 0 6px">${DESC[pend]}</p>
+    <div class="pf-sec"><h4><span></span>Saran Pengembangan untuk Sisi Ini</h4><ul>${PROFIL[pend].saran.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`:''}
+  <div class="card simpan">
+    <h3>Simpan hasil Anda</h3>
+    <p>Hasil tersimpan di browser Anda. Salin tautan untuk membuka laporan nanti atau di perangkat lain, atau kirimkan hasilnya kepada orang yang meminta Anda mengikuti tes.</p>
+    <div class="sb-row">
+      <button class="sb sb-dark" id="btnSalin">Salin tautan</button>
+    </div>
+    <a href="#" class="kel" id="linkKel">Mau menjalankan tes untuk kelompok? Undangan siap kirim dan kode QR →</a>
+    <p class="catatan" id="catLokal" hidden>Catatan: file ini masih dibuka dari komputer (bukan situs online), jadi tautan hanya bisa dibuka di perangkat ini. Unggah folder ke hosting agar tautan dan kode QR bisa dipakai di perangkat lain.</p>
+  </div>
+  <div class="card"><details><summary>Lihat rincian perhitungan per aturan (R01 - R20)</summary>
+    <div class="tw"><table><tr><th>Aturan</th><th>Ciri</th><th>Tipe</th><th>Jawaban</th><th>CF User</th><th>CF Pakar</th><th>CF(H,E)</th></tr>
+    ${detail.map(d=>`<tr><td>${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td><td>${d[3]}</td><td>${d[4]}</td><td>${d[5]}</td><td>${d[6]===null?'-':d[6]}</td></tr>`).join('')}
+    </table></div></details></div>
+  <div class="center"><button class="btn" onclick="tesLagi()">Tes Lagi</button></div>`;
+  pasangSimpan(cf,dominan,pend);
+}
+/* ===== SIMPAN, BAGIKAN, EMAIL, UNDANGAN KELOMPOK ===== */
+function tautanHasil(){
+  const c = Array.from({length:Q.length},(_,i)=>Math.max(0,KEYS.indexOf(answers[i]))).join('');
+  return location.href.split('#')[0] + '#j=' + c;
+}
+function tautanBeranda(){ return location.href.split('#')[0].replace(/[^\/]*$/,'1_beranda.html'); }
+function toast(t){
+  let el=document.getElementById('toast');
+  if(!el){ el=document.createElement('div'); el.id='toast'; document.body.appendChild(el); }
+  el.textContent=t; el.classList.add('show');
+  clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),2600);
+}
+async function salin(teks){
+  try{ await navigator.clipboard.writeText(teks); return true; }
+  catch(e){
+    const ta=document.createElement('textarea'); ta.value=teks; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); let ok=false;
+    try{ ok=document.execCommand('copy'); }catch(_){}
+    ta.remove(); return ok;
+  }
+}
+function pasangSimpan(cf,dominan,pend){
+  const pct=k=>persen(cf).p[k].toFixed(1);
+  const ringkas=()=>`Hasil tes kepribadian DISC saya: ${dominan.map(k=>NAMES[k]).join(' + ')}${pend?` (tipe pendukung: ${NAMES[pend]})`:''}\n`+
+    ['D','I','S','C'].map(k=>`- ${NAMES[k]}: ${pct(k)}%`).join('\n')+`\n\nLihat laporan lengkap:\n${tautanHasil()}`;
+
+  if(location.protocol==='file:') document.getElementById('catLokal').hidden=false;
+
+  document.getElementById('btnSalin').onclick=async()=>{
+    toast(await salin(ringkas()) ? 'Hasil tes dan tautan disalin ✓' : 'Gagal menyalin, salin manual dari kolom alamat');
+  };
+  document.getElementById('linkKel').onclick=e=>{ e.preventDefault(); bukaKel(); };
+}
+
+let qrSudah=false;
+function teksUndangan(){
+  return `Halo! Yuk ikut tes kepribadian DISC (sekitar 5 menit, 20 pertanyaan). Hasilnya langsung muncul beserta tipe, kekuatan, dan saran karirnya.\n\nMulai tes di sini:\n${tautanBeranda()}\n\nSetelah selesai, bagikan hasilmu ke grup ya!`;
+}
+function bukaKel(){
+  const m=document.getElementById('modalKel');
+  const ta=document.getElementById('undangan'); ta.value=teksUndangan(); ta.scrollTop=0;
+  m.hidden=false;
+  m.querySelector('.modal-box').scrollTop=0;
+  if(!qrSudah){
+    const box=document.getElementById('qr');
+    if(typeof QRCode!=='undefined'){
+      new QRCode(box,{text:tautanBeranda(),width:180,height:180,colorDark:'#1b2229',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+      qrSudah=true;
+    } else box.innerHTML='<p class="catatan">Kode QR tidak dapat dimuat (butuh koneksi internet untuk pustaka QR).</p>';
+  }
+}
+function tutupKel(){ document.getElementById('modalKel').hidden=true; }
+async function salinUndangan(){ toast(await salin(document.getElementById('undangan').value)?'Undangan disalin ✓':'Gagal menyalin'); }
+function kirimWA(){ window.open('https://wa.me/?text='+encodeURIComponent(document.getElementById('undangan').value),'_blank'); }
+function unduhQR(){
+  const c=document.querySelector('#qr canvas'); if(!c){ toast('Kode QR belum tersedia'); return; }
+  const a=document.createElement('a'); a.href=c.toDataURL('image/png'); a.download='kode-qr-tes-disc.png'; a.click();
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') tutupKel(); });
+
+result();
+</script>
+
+
+<div class="modal" id="modalKel" hidden onclick="if(event.target===this)tutupKel()">
+  <div class="modal-box">
+    <button class="modal-x" onclick="tutupKel()" aria-label="Tutup">✕</button>
+    <h3>Undangan tes untuk kelompok</h3>
+    <p>Kirim undangan ini ke anggota kelompok. Mereka cukup membuka tautan atau memindai kode QR di bawah.</p>
+    <div id="qr"></div>
+    <textarea id="undangan" rows="7" readonly></textarea>
+    <p class="catatan" id="catKel" hidden></p>
+    <div class="sb-row">
+      <button class="sb sb-dark" onclick="salinUndangan()">Salin undangan</button>
+      <button class="sb sb-out" onclick="kirimWA()">Kirim lewat WhatsApp</button>
+      <button class="sb sb-out" onclick="unduhQR()">Unduh QR</button>
+    </div>
+  </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<div id="orn" aria-hidden="true"></div>
+<div id="fab">
+  <button class="fab-btn" id="btnOrn" title="Ornamen bergerak: nyala/mati">✨</button>
+  <button class="fab-btn" id="btnMusik" title="Musik: nyala/mati">🎵</button>
+</div>
+<script>
+/* ===== ORNAMEN BERGERAK & MUSIK LATAR ===== */
+(function(){
+  const LS={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+  /* --- Ornamen: bunga, bintang, bulan --- */
+  const SHAPES={
+    flower:'<svg viewBox="0 0 24 24"><ellipse cx="12" cy="6.4" rx="3.3" ry="4.6" transform="rotate(0 12 12)"/><ellipse cx="12" cy="6.4" rx="3.3" ry="4.6" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.4" rx="3.3" ry="4.6" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.4" rx="3.3" ry="4.6" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.4" rx="3.3" ry="4.6" transform="rotate(288 12 12)"/><circle cx="12" cy="12" r="2.7" fill="#fff" fill-opacity=".9"/></svg>',
+    star:'<svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>',
+    moon:'<svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'
+  };
+  const NAMA=Object.keys(SHAPES), WARNA=['#f48fb1','#ffd966','#9fd8b9','#9ec5f4','#e8588d'];
+  const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[Math.floor(Math.random()*a.length)];
+  const layer=document.getElementById('orn'), root=document.documentElement;
+
+  function buatOrnamen(){
+    const n=innerWidth<720?12:24;
+    for(let i=0;i<n;i++){
+      const nama=pick(NAMA), d=document.createElement('div'), s=rnd(16,40);
+      d.className='orn'+(nama==='ring'?' ring':'');
+      d.innerHTML=SHAPES[nama];
+      d.style.cssText=`left:${rnd(0,100)}%;width:${s}px;height:${s}px;color:${pick(WARNA)};`+
+        `--op:${rnd(.35,.7).toFixed(2)};--dx:${rnd(-80,80).toFixed(0)}px;--rot:${rnd(-360,360).toFixed(0)}deg;`+
+        `animation-duration:${rnd(9,20).toFixed(1)}s;animation-delay:${(-rnd(0,20)).toFixed(1)}s`;
+      d.firstChild.style.animationDelay=(-rnd(0,3)).toFixed(1)+'s';
+      layer.appendChild(d);
+    }
+  }
+  buatOrnamen();
+
+  // letupan ornamen kecil saat layar diklik/disentuh
+  document.addEventListener('pointerdown',e=>{
+    if(root.classList.contains('orn-off')||e.target.closest('#fab')) return;
+    for(let i=0;i<7;i++){
+      const b=document.createElement('div'), a=rnd(0,Math.PI*2), r=rnd(35,80);
+      b.className='burst';
+      b.innerHTML=SHAPES[pick(['flower','star','moon'])];
+      b.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;color:${pick(WARNA)};`+
+        `--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;--rot:${rnd(-200,200).toFixed(0)}deg`;
+      b.addEventListener('animationend',()=>b.remove());
+      document.body.appendChild(b);
+    }
+  });
+
+  const btnOrn=document.getElementById('btnOrn'), btnMusik=document.getElementById('btnMusik');
+  let ornOn=LS.get('disc_orn','on')==='on';
+  function segarOrn(){ root.classList.toggle('orn-off',!ornOn); btnOrn.classList.toggle('off',!ornOn); }
+  btnOrn.onclick=()=>{ ornOn=!ornOn; LS.set('disc_orn',ornOn?'on':'off'); segarOrn(); };
+  segarOrn();
+
+  /* --- Musik latar: dibuat langsung dengan Web Audio (tanpa file mp3) --- */
+  const CH=[[261.63,329.63,392.00],[220.00,261.63,329.63],[174.61,220.00,261.63],[196.00,246.94,293.66]]; // C - Am - F - G
+  const ARP=[0,1,2,1,0,1,2,1];
+  const MEL=[[659.25,0,0,587.33,0,523.25,0,0],[440,0,523.25,0,0,493.88,0,0],[523.25,0,0,440,0,0,392,0],[392,0,493.88,0,587.33,0,0,0]];
+  const EIGHTH=0.375; // 80 bpm
+  let ctx=null,master=null,timer=null,nextT=0,step=0,playing=false;
+  let musikOn=LS.get('disc_music','on')==='on';
+
+  function init(){
+    if(ctx) return;
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    master=ctx.createGain(); master.gain.value=0;
+    const dly=ctx.createDelay(1); dly.delayTime.value=.375;
+    const fb=ctx.createGain(); fb.gain.value=.3;
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2200;
+    master.connect(ctx.destination); master.connect(dly); dly.connect(lp); lp.connect(fb); fb.connect(dly); lp.connect(ctx.destination);
+  }
+  function nada(f,t,dur,vol,type){
+    const o=ctx.createOscillator(), g=ctx.createGain();
+    o.type=type; o.frequency.value=f;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.03); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g); g.connect(master); o.start(t); o.stop(t+dur+.05);
+  }
+  function jadwal(){
+    while(nextT<ctx.currentTime+.4){
+      const bar=Math.floor(step/8)%4, s=step%8, ch=CH[bar];
+      if(s===0) ch.forEach(f=>nada(f/2,nextT,3.2,.06,'triangle'));
+      nada(ch[ARP[s]]*2,nextT,.9,.09,'sine');
+      const m=MEL[bar][s]; if(m) nada(m,nextT,1.1,.12,'triangle');
+      nextT+=EIGHTH; step++;
+    }
+  }
+  function segarMusik(){
+    btnMusik.textContent=playing?'🎵':'🔇';
+    btnMusik.classList.toggle('off',!musikOn);
+    btnMusik.classList.toggle('attn',musikOn&&!playing);
+    btnMusik.title=playing?'Matikan musik':(musikOn?'Klik di mana saja untuk memutar musik':'Nyalakan musik');
+  }
+  function putarSynth(){
+    try{
+      init();
+      ctx.resume().then(()=>{
+        if(ctx.state!=='running') return;
+        if(!timer){ nextT=ctx.currentTime+.1; jadwal(); timer=setInterval(jadwal,120); }
+        master.gain.cancelScheduledValues(ctx.currentTime);
+        master.gain.linearRampToValueAtTime(.35,ctx.currentTime+1.2);
+        playing=true; segarMusik();
+      }).catch(()=>{});
+    }catch(e){}
+  }
+  function hentiSynth(){
+    if(!ctx) return;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.linearRampToValueAtTime(0,ctx.currentTime+.4);
+    setTimeout(()=>{ clearInterval(timer); timer=null; if(ctx&&!playing) ctx.suspend(); },500);
+    playing=false; segarMusik();
+  }
+
+  /* --- Lagu intro (lagu-intro.mp3). Pada DISC_Test_Lengkap.html lagu tertanam dan diputar lewat Web Audio
+         agar tidak diblokir pratinjau/HP. Kalau gagal dimuat, ada pemberitahuan dan musik cadangan. --- */
+  const FILE_LAGU='lagu-intro.mp3';
+  let lagu=null, laguOk=null, sumber='synth', memuat=false, bufLagu=null, srcNode=null, gainLagu=null, tMulai=0, offsetLagu=0;
+  const LAGU_DATA = FILE_LAGU.slice(0,5)==='data:';
+  function info(t){
+    let e=document.getElementById('infoMusik');
+    if(!e){ e=document.createElement('div'); e.id='infoMusik'; document.body.appendChild(e); }
+    e.textContent=t; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('show'),5000);
+  }
+  function gagalLagu(){ laguOk=false; lagu=null; sumber='synth'; info('Lagu intro gagal dimuat, sementara memakai musik cadangan.'); putarSynth(); }
+  function putarBuffer(){
+    if(memuat||srcNode) return Promise.resolve();
+    memuat=true; init();
+    return ctx.resume().then(()=>{
+      if(ctx.state!=='running'){ const e=new Error('blocked'); e.name='NotAllowedError'; throw e; }
+      if(bufLagu) return bufLagu;
+      const bin=atob(FILE_LAGU.split(',')[1]), u8=new Uint8Array(bin.length);
+      for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+      return ctx.decodeAudioData(u8.buffer);
+    }).then(buf=>{
+      bufLagu=buf;
+      if(!gainLagu){ gainLagu=ctx.createGain(); gainLagu.connect(ctx.destination); }
+      gainLagu.gain.cancelScheduledValues(ctx.currentTime);
+      gainLagu.gain.setValueAtTime(0,ctx.currentTime);
+      gainLagu.gain.linearRampToValueAtTime(.85,ctx.currentTime+1.5);
+      srcNode=ctx.createBufferSource(); srcNode.buffer=buf; srcNode.loop=true; srcNode.connect(gainLagu);
+      srcNode.start(0,offsetLagu%buf.duration); tMulai=ctx.currentTime-offsetLagu;
+    }).finally(()=>{ memuat=false; });
+  }
+  function stopBuffer(){
+    if(!srcNode) return;
+    const n=srcNode; srcNode=null;
+    offsetLagu=(ctx.currentTime-tMulai)%bufLagu.duration;
+    gainLagu.gain.cancelScheduledValues(ctx.currentTime);
+    gainLagu.gain.linearRampToValueAtTime(0,ctx.currentTime+.4);
+    setTimeout(()=>{ try{n.stop();}catch(e){} },450);
+    playing=false; segarMusik();
+  }
+  function putar(){
+    if(playing||memuat) return;
+    if(laguOk===false){ sumber='synth'; return putarSynth(); }
+    if(LAGU_DATA){
+      sumber='buffer';
+      putarBuffer().then(()=>{ if(srcNode){ laguOk=true; playing=true; segarMusik(); } }).catch(err=>{
+        if(err&&err.name==='NotAllowedError') return;   // menunggu klik pertama
+        gagalLagu();
+      });
+      return;
+    }
+    if(!lagu){
+      lagu=new Audio(FILE_LAGU); lagu.loop=true; lagu.volume=.85; lagu.preload='auto';
+      try{ const t0=parseFloat(sessionStorage.getItem('disc_lagu_t')||'0');
+        if(t0>0) lagu.addEventListener('loadedmetadata',()=>{ try{ lagu.currentTime=Math.min(t0,Math.max(0,lagu.duration-1)); }catch(e){} },{once:true}); }catch(e){}
+      lagu.addEventListener('timeupdate',()=>{ try{ sessionStorage.setItem('disc_lagu_t',lagu.currentTime); }catch(e){} });
+    }
+    sumber='file';
+    lagu.play().then(()=>{ laguOk=true; playing=true; segarMusik(); }).catch(err=>{
+      if(err&&err.name==='NotAllowedError') return;
+      gagalLagu();
+    });
+  }
+  function henti(){
+    if(sumber==='buffer') stopBuffer();
+    else if(sumber==='file'&&lagu){ lagu.pause(); playing=false; segarMusik(); }
+    else hentiSynth();
+  }
+  btnMusik.onclick=()=>{
+    if(playing){ musikOn=false; LS.set('disc_music','off'); henti(); }
+    else { musikOn=true; LS.set('disc_music','on'); putar(); }
+    segarMusik();
+  };
+  // browser menahan suara otomatis: mulai pada interaksi pertama (klik/sentuh/tombol)
+  function gesturePertama(e){
+    if(e.target&&e.target.closest&&e.target.closest('#fab')) return;
+    if(musikOn&&!playing) putar();
+    if(playing){ ['pointerdown','keydown','touchstart'].forEach(ev=>document.removeEventListener(ev,gesturePertama)); }
+  }
+  ['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,gesturePertama));
+  segarMusik();
+  if(musikOn) putar();   // langsung jalan bila browser mengizinkan
+})();
+</script>
+</body>
+</html>
